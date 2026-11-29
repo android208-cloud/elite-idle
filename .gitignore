@@ -1,11 +1,14 @@
 # Dependencies
 node_modules/
+.venv/
 
 # Production build
 dist/
 
 # Reference materials (original ASM and libraries - not distributed)
 reference/
+# User-provided image: keep locally, do not publish on GitHub
+watch-dial-font/reference.png
 
 # Environment / IDE
 .DS_Store
