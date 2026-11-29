@@ -57,17 +57,19 @@ def build_font():
         parse_path(path, Cu2QuPen(pen, max_err=1))
         glyph = f'uni{ord(digit):04X}'
         glyf[glyph] = pen.glyph()
-        metrics[glyph] = (width + 120, 60)
+        # Tight optical spacing for adjacent dial digits: 40 units on each side.
+        # Spaces between separate hour labels remain controlled by 'space'.
+        metrics[glyph] = (width + 80, 40)
     fb.setupGlyf(glyf)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=800, descent=-200)
     fb.setupNameTable({
         'familyName': 'Dial Numerals Trace',
         'styleName': 'Regular',
-        'uniqueFontIdentifier': 'Dial Numerals Trace 1.0',
+        'uniqueFontIdentifier': 'Dial Numerals Trace 1.2',
         'fullName': 'Dial Numerals Trace',
         'psName': 'DialNumeralsTrace-Regular',
-        'version': 'Version 1.0',
+        'version': 'Version 1.2',
         'copyright': 'Unofficial visual reconstruction from the user-supplied dial photograph.',
     })
     fb.setupOS2(sTypoAscender=800, sTypoDescender=-200,
@@ -104,7 +106,7 @@ def build_specimens():
     draw.text((60, 36), 'DIAL NUMERALS / 0–9', font=heading, fill='#e9a32a')
     draw.rounded_rectangle((50, 100, 1130, 297), radius=6, fill='#e9a32a')
     draw.text((70, 112), '0123456789', font=large, fill='#272321')
-    draw.text((60, 319), '00 06 12 18 24', font=small, fill='#e9a32a')
+    draw.text((60, 319), '10 11 12 13 14 15 16 17', font=small, fill='#e9a32a')
     canvas.save(HERE / 'specimen.png')
 
 
