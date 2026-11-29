@@ -6,6 +6,7 @@
   <title>Скачать шрифт цифр</title>
   <style>
     @font-face { font-family: Dial; src: url('./DialNumeralsTrace-Regular.ttf') format('truetype'); }
+    @font-face { font-family: DialSansOne; src: url('./DialNumeralsTrace-SansOne.ttf') format('truetype'); }
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
     body { margin: 0; background: #1e1e1d; color: #f3eee3; font: 17px/1.55 system-ui, sans-serif; }
@@ -14,6 +15,7 @@
     h1 { font-size: clamp(32px,6vw,52px); line-height: 1.1; margin: 20px 0 14px; }
     p { color: #cbc3b4; }
     .digits { background: #e9a32a; color: #211f1e; border-radius: 12px; padding: 22px 24px 15px; font: clamp(58px,11vw,110px)/1 Dial, sans-serif; overflow: hidden; white-space: nowrap; margin: 30px 0; }
+    .digits.sans-one { font-family: DialSansOne, sans-serif; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 25px 0 20px; }
     a.button { display: inline-flex; align-items: center; justify-content: center; padding: 15px 22px; border-radius: 9px; text-decoration: none; font-weight: 700; background: #f0ab30; color: #211a12; }
     a.button:hover { background: #ffbd52; }
@@ -24,11 +26,18 @@
 <body><main>
   <small>Файл готов</small>
   <h1>Шрифт цифр циферблата</h1>
-  <p>Векторная реконструкция цифр 0–9. ZIP содержит файл шрифта TTF и образцы.</p>
-  <div class="digits">0123456789</div>
+  <p>Два варианта векторной реконструкции цифр 0–9. В ZIP содержится соответствующий TTF и образцы.</p>
+  <p>Вариант 1 — с верхним выступом у «1»</p>
+  <div class="digits">10 11 12 16</div>
   <div class="actions">
-    <a class="button" href="./DialNumeralsTrace-download.zip" download="DialNumeralsTrace-download.zip">⬇ Скачать ZIP со шрифтом</a>
-    <a class="button secondary" href="./DialNumeralsTrace-Regular.ttf" download="DialNumeralsTrace-Regular.ttf">Скачать только TTF</a>
+    <a class="button secondary" href="./DialNumeralsTrace-download.zip" download="DialNumeralsTrace-download.zip">Скачать ZIP: исходный вариант</a>
+    <a class="button secondary" href="./DialNumeralsTrace-Regular.ttf" download="DialNumeralsTrace-Regular.ttf">Только TTF</a>
+  </div>
+  <p>Вариант 2 — прямая «1» без засечки</p>
+  <div class="digits sans-one">10 11 12 16</div>
+  <div class="actions">
+    <a class="button" href="./DialNumeralsTrace-SansOne-download.zip" download="DialNumeralsTrace-SansOne-download.zip">⬇ Скачать новый вариант ZIP</a>
+    <a class="button secondary" href="./DialNumeralsTrace-SansOne.ttf" download="DialNumeralsTrace-SansOne.ttf">Только TTF</a>
   </div>
   <div class="hint">Если браузер открыл файл вместо скачивания, нажмите на ссылку правой кнопкой мыши и выберите «Сохранить ссылку как…».</div>
 </main></body></html>

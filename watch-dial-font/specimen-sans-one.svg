@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760">
+<rect width="1180" height="760" fill="#212121"/>
+<text x="60" y="75" fill="#eda428" font-family="sans-serif" font-size="25" letter-spacing="3">DIAL NUMERALS / SANS ONE</text>
+<text x="60" y="107" fill="#ccc4b9" font-family="sans-serif" font-size="15">Векторная реконструкция цифр с циферблата · установочный файл TTF рядом</text>
+<rect x="60" y="145" width="195" height="225" rx="6" fill="#e9a32a"/>
+<path d="M132 720 C49 720 10 673 10 590 L10 130 C10 47 49 0 132 0 C215 0 254 47 254 130 L254 590 C254 673 215 720 132 720 Z
+        M132 638 C160 638 171 620 171 585 L171 135 C171 99 160 82 132 82 C104 82 93 99 93 135 L93 585 C93 620 104 638 132 638 Z" transform="translate(129.78 333) scale(.21 -.21)" fill="#272321" fill-rule="evenodd"/>
+<text x="74" y="357" fill="#58402b" font-family="sans-serif" font-size="12">0</text>
+<rect x="285" y="145" width="195" height="225" rx="6" fill="#e9a32a"/>
+<path d="M0 720 L94 720 L94 0 L0 0 Z" transform="translate(372.63 333) scale(.21 -.21)" fill="#272321" fill-rule="evenodd"/>
+<text x="299" y="357" fill="#58402b" font-family="sans-serif" font-size="12">1</text>
+<rect x="510" y="145" width="195" height="225" rx="6" fill="#e9a32a"/>
+<path d="M11 550 L11 572 C11 668 58 720 150 720 C243 720 290 668 290 575 C290 495 266 436 205 344 L95 90 L299 90 L299 0 L0 0 L0 94 L133 388 C186 484 200 520 200 569 C200 614 184 637 150 637 C116 637 100 614 100 568 L100 550 Z" transform="translate(576.00 333) scale(.21 -.21)" fill="#272321" fill-rule="evenodd"/>
+<text x="524" y="357" fill="#58402b" font-family="sans-serif" font-size="12">2</text>
+<rect x="735" y="145" width="195" height="225" rx="6" fill="#e9a32a"/>
+<path d="M10 548 L10 568 C10 669 56 720 145 720 C239 720 283 671 283 569 L283 480 C283 423 265 389 224 360 C266 331 286 291 286 232 L286 151 C286 48 238 0 145 0 C53 0 5 48 5 150 L5 186 L94 186 L94 147 C94 103 110 83 145 83 C180 83 198 104 198 148 L198 240 C198 292 181 314 137 314 L112 314 L112 399 L137 399 C180 399 198 421 198 470 L198 566 C198 614 181 638 145 638 C110 638 98 612 98 566 L98 548 Z" transform="translate(801.94 333) scale(.21 -.21)" fill="#272321" fill-rule="evenodd"/>
+<text x="749" y="357" fill="#58402b" font-family="sans-serif" font-size="12">3</text>
+<rect x="960" y="145" width="195" height="225" rx="6" fill="#e9a32a"/>
+<path d="M174 720 L303 720 L303 255 L333 255 L333 171 L303 171 L303 0 L215 0 L215 171 L0 171 L0 260 Z
+        M215 255 L215 614 L100 255 Z" transform="translate(1022.53 333) scale(.21 -.21)" fill="#272321" fill-rule="evenodd"/>
+<text x="974" y="357" fill="#58402b" font-family="sans-serif" font-size="12">4</text>
+<rect x="60" y="415" width="195" height="225" rx="6" fill="#e9a32a"/>
+<path d="M10 720 L290 720 L290 629 L99 629 L99 434 C116 454 152 471 190 471 C259 471 290 430 290 354 L290 150 C290 49 244 0 146 0 C50 0 3 48 3 148 L3 189 L92 189 L92 149 C92 103 107 83 146 83 C184 83 201 105 201 150 L201 339 C201 376 186 392 154 392 C124 392 109 377 98 357 L10 357 Z" transform="translate(126.84 603) scale(.21 -.21)" fill="#272321" fill-rule="evenodd"/>
+<text x="74" y="627" fill="#58402b" font-family="sans-serif" font-size="12">5</text>
+<rect x="285" y="415" width="195" height="225" rx="6" fill="#e9a32a"/>
+<path d="M145 720 C238 720 284 669 284 575 L284 534 L197 534 L197 575 C197 618 179 638 145 638 C110 638 94 618 94 575 L94 408 C115 432 140 443 169 443 C247 443 284 392 284 300 L284 147 C284 48 237 0 145 0 C51 0 7 48 7 147 L7 575 C7 670 54 720 145 720 Z
+        M145 360 C110 360 94 339 94 299 L94 147 C94 102 110 82 145 82 C180 82 197 102 197 147 L197 299 C197 339 180 360 145 360 Z" transform="translate(351.94 603) scale(.21 -.21)" fill="#272321" fill-rule="evenodd"/>
+<text x="299" y="627" fill="#58402b" font-family="sans-serif" font-size="12">6</text>
+<rect x="510" y="415" width="195" height="225" rx="6" fill="#e9a32a"/>
+<path d="M0 720 L286 720 L286 623 L119 0 L21 0 L189 630 L0 630 Z" transform="translate(577.47 603) scale(.21 -.21)" fill="#272321" fill-rule="evenodd"/>
+<text x="524" y="627" fill="#58402b" font-family="sans-serif" font-size="12">7</text>
+<rect x="735" y="415" width="195" height="225" rx="6" fill="#e9a32a"/>
+<path d="M145 720 C237 720 281 671 281 577 L281 494 C281 434 264 392 225 359 C265 326 286 282 286 224 L286 143 C286 49 239 0 144 0 C49 0 3 49 3 143 L3 224 C3 282 22 325 63 359 C25 391 8 433 8 494 L8 577 C8 671 53 720 145 720 Z
+        M145 637 C112 637 95 617 95 573 L95 493 C95 452 111 429 145 429 C177 429 194 452 194 493 L194 573 C194 617 177 637 145 637 Z
+        M145 288 C111 288 93 263 93 221 L93 145 C93 102 111 82 145 82 C179 82 197 102 197 145 L197 221 C197 263 179 288 145 288 Z" transform="translate(802.05 603) scale(.21 -.21)" fill="#272321" fill-rule="evenodd"/>
+<text x="749" y="627" fill="#58402b" font-family="sans-serif" font-size="12">8</text>
+<rect x="960" y="415" width="195" height="225" rx="6" fill="#e9a32a"/>
+<path d="M145 720 C52 720 7 669 7 573 L7 423 C7 330 50 281 139 281 C164 281 185 287 207 299 L207 144 C207 101 190 82 156 82 C122 82 105 101 105 143 L105 170 L17 170 L17 144 C17 48 64 0 156 0 C251 0 294 50 294 145 L294 573 C294 670 247 720 145 720 Z
+        M145 638 C179 638 207 620 207 574 L207 424 C207 383 180 363 145 363 C111 363 94 383 94 424 L94 574 C94 618 111 638 145 638 Z" transform="translate(1026.63 603) scale(.21 -.21)" fill="#272321" fill-rule="evenodd"/>
+<text x="974" y="627" fill="#58402b" font-family="sans-serif" font-size="12">9</text>
+<text x="60" y="720" fill="#c9c0b2" font-family="sans-serif" font-size="14">Рисунок выполнен по фотографии: исходные контуры производителя не предоставлены.</text>
+</svg>

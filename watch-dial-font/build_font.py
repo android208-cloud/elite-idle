@@ -7,6 +7,7 @@ photographic pixel stair-stepping. This is an unofficial visual reconstruction.
 Run: python -m pip install -r requirements.txt && python build_font.py
 """
 from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
 
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.cu2quPen import Cu2QuPen
@@ -42,17 +43,23 @@ DIGITS = {
         M145 638 C179 638 207 620 207 574 L207 424 C207 383 180 363 145 363 C111 363 94 383 94 424 L94 574 C94 618 111 638 145 638 Z'''),
 }
 
+# Alternative: a plain vertical one with no angled flag/serif. Its stem keeps
+# the same 94-unit weight, while the narrower advance preserves tight pairs.
+SANS_ONE_DIGITS = {**DIGITS, '1': (94, 'M0 720 L94 720 L94 0 L0 0 Z')}
 
-def build_font():
-    order = ['.notdef', 'space'] + [f'uni{ord(c):04X}' for c in DIGITS]
+
+def build_font(digits=DIGITS, filename='DialNumeralsTrace-Regular.ttf',
+               family='Dial Numerals Trace', ps_name='DialNumeralsTrace-Regular',
+               version='1.2'):
+    order = ['.notdef', 'space'] + [f'uni{ord(c):04X}' for c in digits]
     fb = FontBuilder(UPM, isTTF=True)
     fb.setupGlyphOrder(order)
-    fb.setupCharacterMap({32: 'space', **{ord(c): f'uni{ord(c):04X}' for c in DIGITS}})
+    fb.setupCharacterMap({32: 'space', **{ord(c): f'uni{ord(c):04X}' for c in digits}})
     glyf, metrics = {}, {}
     for name in ('.notdef', 'space'):
         glyf[name] = TTGlyphPen(None).glyph()
         metrics[name] = (350, 0)
-    for digit, (width, path) in DIGITS.items():
+    for digit, (width, path) in digits.items():
         pen = TTGlyphPen(None)
         parse_path(path, Cu2QuPen(pen, max_err=1))
         glyph = f'uni{ord(digit):04X}'
@@ -64,12 +71,12 @@ def build_font():
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=800, descent=-200)
     fb.setupNameTable({
-        'familyName': 'Dial Numerals Trace',
+        'familyName': family,
         'styleName': 'Regular',
-        'uniqueFontIdentifier': 'Dial Numerals Trace 1.2',
-        'fullName': 'Dial Numerals Trace',
-        'psName': 'DialNumeralsTrace-Regular',
-        'version': 'Version 1.2',
+        'uniqueFontIdentifier': f'{family} {version}',
+        'fullName': family,
+        'psName': ps_name,
+        'version': f'Version {version}',
         'copyright': 'Unofficial visual reconstruction from the user-supplied dial photograph.',
     })
     fb.setupOS2(sTypoAscender=800, sTypoDescender=-200,
@@ -77,16 +84,17 @@ def build_font():
                 usWeightClass=400)
     fb.setupPost()
     fb.setupMaxp()
-    fb.save(str(HERE / 'DialNumeralsTrace-Regular.ttf'))
+    fb.save(str(HERE / filename))
 
 
-def build_specimens():
+def build_specimens(digits=DIGITS, font_file='DialNumeralsTrace-Regular.ttf',
+                    prefix='specimen', title='DIAL NUMERALS / 0–9'):
     # Editable scale-independent paths, useful even without installing the TTF.
     rows = ['<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760">',
             '<rect width="1180" height="760" fill="#212121"/>',
-            '<text x="60" y="75" fill="#eda428" font-family="sans-serif" font-size="25" letter-spacing="3">DIAL NUMERALS / 0–9</text>',
+            f'<text x="60" y="75" fill="#eda428" font-family="sans-serif" font-size="25" letter-spacing="3">{title}</text>',
             '<text x="60" y="107" fill="#ccc4b9" font-family="sans-serif" font-size="15">Векторная реконструкция цифр с циферблата · установочный файл TTF рядом</text>']
-    for i, (digit, (width, path)) in enumerate(DIGITS.items()):
+    for i, (digit, (width, path)) in enumerate(digits.items()):
         x, y = 60 + i % 5 * 225, 145 + i // 5 * 270
         rows.append(f'<rect x="{x}" y="{y}" width="195" height="225" rx="6" fill="#e9a32a"/>')
         # Centre the varying-width digits; font coordinates have Y pointing up.
@@ -95,22 +103,62 @@ def build_specimens():
         rows.append(f'<text x="{x+14}" y="{y+212}" fill="#58402b" font-family="sans-serif" font-size="12">{digit}</text>')
     rows.append('<text x="60" y="720" fill="#c9c0b2" font-family="sans-serif" font-size="14">Рисунок выполнен по фотографии: исходные контуры производителя не предоставлены.</text>')
     rows.append('</svg>')
-    (HERE / 'specimen.svg').write_text('\n'.join(rows), encoding='utf-8')
+    (HERE / f'{prefix}.svg').write_text('\n'.join(rows), encoding='utf-8')
 
     # The PNG uses the actual compiled TTF, testing the installable artifact.
     canvas = Image.new('RGB', (1180, 455), '#212121')
     draw = ImageDraw.Draw(canvas)
     heading = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 23)
-    large = ImageFont.truetype(str(HERE / 'DialNumeralsTrace-Regular.ttf'), 193)
-    small = ImageFont.truetype(str(HERE / 'DialNumeralsTrace-Regular.ttf'), 98)
-    draw.text((60, 36), 'DIAL NUMERALS / 0–9', font=heading, fill='#e9a32a')
+    large = ImageFont.truetype(str(HERE / font_file), 193)
+    small = ImageFont.truetype(str(HERE / font_file), 98)
+    draw.text((60, 36), title, font=heading, fill='#e9a32a')
     draw.rounded_rectangle((50, 100, 1130, 297), radius=6, fill='#e9a32a')
     draw.text((70, 112), '0123456789', font=large, fill='#272321')
     draw.text((60, 319), '10 11 12 13 14 15 16 17', font=small, fill='#e9a32a')
-    canvas.save(HERE / 'specimen.png')
+    canvas.save(HERE / f'{prefix}.png')
+
+
+def build_comparison():
+    """Show the same numerals in both installable fonts at identical sizes."""
+    canvas = Image.new('RGB', (1180, 640), '#212121')
+    draw = ImageDraw.Draw(canvas)
+    heading = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 23)
+    label_font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 18)
+    for y, filename, label in (
+        (28, 'DialNumeralsTrace-Regular.ttf', 'Вариант 1 · единица с верхним выступом'),
+        (339, 'DialNumeralsTrace-SansOne.ttf', 'Вариант 2 · единица без засечки'),
+    ):
+        draw.text((60, y), label, font=heading, fill='#e9a32a')
+        draw.rounded_rectangle((50, y+48, 1130, y+233), radius=6, fill='#e9a32a')
+        display = ImageFont.truetype(str(HERE / filename), 165)
+        draw.text((70, y+55), '1  10  11  12  16', font=display, fill='#272321')
+        draw.text((60, y+246), 'Одинаковый кегль; остальные цифры и пробелы не изменены.',
+                  font=label_font, fill='#c8c0b4')
+    canvas.save(HERE / 'comparison.png')
+
+
+def build_archives():
+    variants = {
+        'DialNumeralsTrace-download.zip': (
+            'DialNumeralsTrace-Regular.ttf', 'specimen.png', 'specimen.svg', 'README.md'),
+        'DialNumeralsTrace-SansOne-download.zip': (
+            'DialNumeralsTrace-SansOne.ttf', 'specimen-sans-one.png',
+            'specimen-sans-one.svg', 'comparison.png', 'README.md'),
+    }
+    for archive_name, files in variants.items():
+        with ZipFile(HERE / archive_name, 'w', ZIP_DEFLATED) as archive:
+            for filename in files:
+                archive.write(HERE / filename, filename)
 
 
 if __name__ == '__main__':
     build_font()
+    build_font(SANS_ONE_DIGITS, filename='DialNumeralsTrace-SansOne.ttf',
+               family='Dial Numerals Trace Sans One',
+               ps_name='DialNumeralsTraceSansOne-Regular', version='1.0')
     build_specimens()
-    print('Built DialNumeralsTrace-Regular.ttf, specimen.svg and specimen.png')
+    build_specimens(SANS_ONE_DIGITS, font_file='DialNumeralsTrace-SansOne.ttf',
+                    prefix='specimen-sans-one', title='DIAL NUMERALS / SANS ONE')
+    build_comparison()
+    build_archives()
+    print('Built both TTF variants, their specimens, comparison and ZIP archives')
